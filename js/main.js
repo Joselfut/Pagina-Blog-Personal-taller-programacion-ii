@@ -128,3 +128,55 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+/* Mobile horizontal swipe carousel dot indicators */
+(function initMobileCarouselDots() {
+  const selectors = ['.projects-grid', '.skills-grid', '.cert-grid', '.contact-grid'];
+
+  selectors.forEach((selector) => {
+    const grid = document.querySelector(selector);
+    if (!grid) return;
+    const items = Array.from(grid.children);
+    if (items.length < 2) return;
+
+    const dotsWrap = document.createElement('div');
+    dotsWrap.className = 'carousel-dots';
+    dotsWrap.setAttribute('aria-label', 'Carousel pagination');
+
+    const dots = items.map((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = idx === 0 ? 'carousel-dot is-active' : 'carousel-dot';
+      btn.setAttribute('aria-label', `Go to item ${idx + 1}`);
+      btn.addEventListener('click', () => {
+        grid.scrollTo({
+          left: item.offsetLeft - grid.offsetLeft,
+          behavior: 'smooth'
+        });
+      });
+      dotsWrap.appendChild(btn);
+      return btn;
+    });
+
+    grid.insertAdjacentElement('afterend', dotsWrap);
+
+    let scrollTimer;
+    grid.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const scrollLeft = grid.scrollLeft;
+        let closestIdx = 0;
+        let minDiff = Infinity;
+        items.forEach((item, idx) => {
+          const diff = Math.abs((item.offsetLeft - grid.offsetLeft) - scrollLeft);
+          if (diff < minDiff) {
+            minDiff = diff;
+            closestIdx = idx;
+          }
+        });
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('is-active', idx === closestIdx);
+        });
+      }, 40);
+    }, { passive: true });
+  });
+})();
