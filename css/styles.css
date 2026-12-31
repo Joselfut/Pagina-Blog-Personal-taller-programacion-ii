@@ -1068,3 +1068,119 @@ a.contact-card:focus-visible {
 .footer-socials .social-link, .footer .social-link { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #9333ea, #a855f7); color: #ffffff; border: none; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(147, 51, 234, 0.35); transition: transform 0.25s ease, box-shadow 0.25s ease; }
 .footer-socials .social-link:hover, .footer-socials .social-link:focus-visible, .footer .social-link:hover, .footer .social-link:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(168, 85, 247, 0.55); background: linear-gradient(135deg, #9333ea, #a855f7); color: #ffffff; border: none; }
 .footer-socials .social-link svg, .footer .social-link svg { width: 20px; height: 20px; fill: currentColor; }
+/* =========================================================
+   Mobile Redesign (<= 768px) — Keeps desktop layout intact
+   ========================================================= */
+.carousel-dots {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* Hero: left-aligned modern mobile layout */
+  .hero-container {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .hero-content {
+    text-align: left;
+    align-items: flex-start;
+    max-width: 100%;
+  }
+
+  .hero-title,
+  .hero-description,
+  .hero-content .section-subtitle {
+    text-align: left;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+    gap: 0.65rem;
+  }
+
+  .hero-socials {
+    justify-content: flex-start;
+  }
+
+  .hero-media {
+    justify-content: flex-start;
+  }
+
+  /* Section headers & About Me: left-aligned on mobile */
+  .section-header,
+  .section-title,
+  .section-subtitle,
+  .about-content,
+  .about-content p {
+    text-align: left;
+  }
+
+  .about-media {
+    align-items: flex-start;
+  }
+
+  /* Horizontal swipe carousels for Projects, Skills, Certification, Contact */
+  .projects-grid,
+  .skills-grid,
+  .cert-grid,
+  .contact-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 1rem !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.25rem 0.25rem 0.9rem !important;
+    margin: 0 -0.25rem;
+    scrollbar-width: none;
+  }
+
+  .projects-grid::-webkit-scrollbar,
+  .skills-grid::-webkit-scrollbar,
+  .cert-grid::-webkit-scrollbar,
+  .contact-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .projects-grid > *,
+  .skills-grid > *,
+  .cert-grid > * {
+    flex: 0 0 86% !important;
+    min-width: 86% !important;
+    scroll-snap-align: start;
+  }
+
+  .contact-grid > * {
+    flex: 0 0 74% !important;
+    min-width: 74% !important;
+    scroll-snap-align: start;
+  }
+
+  /* Mobile swipe dot indicators */
+  .carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.45rem;
+    margin-top: 0.35rem;
+    padding-left: 0.15rem;
+  }
+
+  .carousel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: rgba(192, 132, 252, 0.28);
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+
+  .carousel-dot.is-active {
+    width: 20px;
+    background: var(--purple-bright, #c084fc);
+  }
+}
